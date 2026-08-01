@@ -343,7 +343,7 @@ This project demonstrates how Artificial Intelligence and Machine Learning can s
 # 👨‍💻 Author
 
 **Abdullahi Muhammad Mustapha**
-
+*FE/25/9768302871*
 Artificial Intelligence | Machine Learning | Data Science | Python Developer
 
 ---
@@ -353,7 +353,7 @@ Artificial Intelligence | Machine Learning | Data Science | Python Developer
 
 Special appreciation to:
 
-* Entire 3MTT Community, Nigeria government and  3MTT mentors
+* Entire 3MTT Community, Nigerian government and  3MTT mentors
 * The Python open-source community
 * The Scikit-learn development team
 * The Streamlit community
