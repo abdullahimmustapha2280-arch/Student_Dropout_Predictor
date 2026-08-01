@@ -343,7 +343,10 @@ This project demonstrates how Artificial Intelligence and Machine Learning can s
 # 👨‍💻 Author
 
 **Abdullahi Muhammad Mustapha**
-*FE/25/9768302871*
+
+FE/25/9768302871
+
+
 Artificial Intelligence | Machine Learning | Data Science | Python Developer
 
 ---
