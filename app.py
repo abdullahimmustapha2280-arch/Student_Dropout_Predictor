@@ -214,143 +214,140 @@ if st.button("Predict Dropout Risk"):
     })
 
 #Prediction
-prediction = model.predict(student)[0]
+    prediction = model.predict(student)[0]
 
-probability = model.predict_proba(student).max()
+    probability = model.predict_proba(student).max()
 
 #Risk Card
-if prediction == "Low":
+    if prediction == "Low":
 
-    st.success(
-        f"🟢 LOW RISK\n\nProbability: {probability:.2%}"
-    )
+        st.success(
+            f"🟢 LOW RISK\n\nProbability: {probability:.2%}"
+        )
 
-elif prediction == "Medium":
+    elif prediction == "Medium":
 
-    st.warning(
-        f"🟠 MEDIUM RISK\n\nProbability: {probability:.2%}"
-    )
+        st.warning(
+            f"🟠 MEDIUM RISK\n\nProbability: {probability:.2%}"
+        )
 
-else:
+    else:
 
-    st.error(
-        f"🔴 HIGH RISK\n\nProbability: {probability:.2%}"
-    )
-#Gauge Chart
-fig = go.Figure(go.Indicator(
+        st.error(
+            f"🔴 HIGH RISK\n\nProbability: {probability:.2%}"
+        )
+    #Gauge Chart
+    fig = go.Figure(go.Indicator(
 
-    mode="gauge+number",
+        mode="gauge+number",
 
-    value=probability*100,
+        value=probability*100,
 
-    title={'text':"Risk Confidence"},
+        title={'text':"Risk Confidence"},
 
-    gauge={
+        gauge={
 
-        'axis':{'range':[0,100]},
+            'axis':{'range':[0,100]},
 
-        'steps':[
+            'steps':[
 
-            {'range':[0,40]},
+                {'range':[0,40]},
 
-            {'range':[40,70]},
+                {'range':[40,70]},
 
-            {'range':[70,100]}
+                {'range':[70,100]}
 
-        ]
+            ]
 
-    }
+        }
 
-))
+    ))
 
-st.plotly_chart(fig)
+    st.plotly_chart(fig)
 
-#Teacher Recommendations
-st.subheader("Recommended Intervention")
+    #Teacher Recommendations
+    st.subheader("Recommended Intervention")
 
-if prediction=="High":
+    if prediction=="High":
 
-    st.write("• Immediate counselling")
+        st.write("• Immediate counselling")
 
-    st.write("• Parent conference")
+        st.write("• Parent conference")
 
-    st.write("• Weekly attendance monitoring")
+        st.write("• Weekly attendance monitoring")
 
-    st.write("• Academic mentoring")
+        st.write("• Academic mentoring")
 
-elif prediction=="Medium":
+    elif prediction=="Medium":
 
-    st.write("• Monthly progress review")
+        st.write("• Monthly progress review")
 
-    st.write("• Encourage extracurricular activities")
+        st.write("• Encourage extracurricular activities")
 
-    st.write("• Parent engagement")
+        st.write("• Parent engagement")
 
-else:
+    else:
 
-    st.write("• Continue monitoring")
+        st.write("• Continue monitoring")
 
-    st.write("• Recognize good performance")
+        st.write("• Recognize good performance")
 
-    st.write("• Encourage leadership activities")
-#1
-st.subheader("Why this prediction?")
+        st.write("• Encourage leadership activities")
+    #1
+    st.subheader("Why this prediction?")
 
-st.write("""
-The prediction was mainly influenced by:
+    st.write("""
+    The prediction was mainly influenced by:
+    
+    • Attendance Percentage
+    
+    • Average Grade
+    
+    • Previous Failures
+    
+    • Parent Involvement
+    
+    • Behaviour Score
+    """)
 
-• Attendance Percentage
+    #2
+    from src.recommendations import intervention
 
-• Average Grade
-
-• Previous Failures
-
-• Parent Involvement
-
-• Behaviour Score
-""")
-
-#2
-from src.recommendations import intervention
-
-for item in intervention(prediction):
-    st.write("✅", item)
-
-
-#3
-st.download_button(
-    "Download Prediction Data",
-    data=open(
-       "exports/student_prediction.xlsx",
-       "rb"
-    ),
-    file_name="student_prediction.xlsx"
-)
-
-#4
-st.metric("Total Students", 5000)
-st.metric("High Risk Students", 642)
-st.metric("Average Attendance", "79.3%")
-st.metric("Average Grade", "68.4")
-
-#5
-#ranking = df.sort_values(
-   # "Risk_Probability",
-    #ascending=False
-#)
-
-#st.dataframe(ranking.head(20))
-
-#6
-import plotly.express as px
-
-fig = px.line(
-    attendance_history,
-    x="Month",
-    y="Attendance"
-)
-
-st.plotly_chart(fig)
+    for item in intervention(prediction):
+        st.write("✅", item)
 
 
+    #3
+    #st.download_button(
+     #   "Download Prediction Data",
+      #  data=open(
+       #    "exports/student_prediction.xlsx",
+        #   "rb"
+        #),
+        #file_name="student_prediction.xlsx"
+    #)
 
+    #4
+    st.metric("Total Students", 5000)
+    st.metric("High Risk Students", 642)
+    st.metric("Average Attendance", "79.3%")
+    st.metric("Average Grade", "68.4")
+
+    #5
+    #ranking = df.sort_values(
+       # "Risk_Probability",
+        #ascending=False
+    #)
+
+    #st.dataframe(ranking.head(20))
+
+    #6
+#import plotly.express as px
+
+#fig = px.line(
+ #   attendance_history,
+  #      x="Month",
+   #     y="Attendance"
+    #)
+
+    #st.plotly_chart(fig)
