@@ -318,14 +318,14 @@ for item in intervention(prediction):
 
 
 #3
-#st.download_button(
-#    "Download Prediction Data",
-#    data=open(
-#       "exports/student_prediction.xlsx",
-#        "rb"
-#    ),
-#    file_name="student_prediction.xlsx"
-#)
+st.download_button(
+    "Download Prediction Data",
+    data=open(
+       "exports/student_prediction.xlsx",
+       "rb"
+    ),
+    file_name="student_prediction.xlsx"
+)
 
 #4
 st.metric("Total Students", 5000)
@@ -334,12 +334,12 @@ st.metric("Average Attendance", "79.3%")
 st.metric("Average Grade", "68.4")
 
 #5
-ranking = df.sort_values(
-    "Risk_Probability",
-    ascending=False
-)
+#ranking = df.sort_values(
+   # "Risk_Probability",
+    #ascending=False
+#)
 
-st.dataframe(ranking.head(20))
+#st.dataframe(ranking.head(20))
 
 #6
 import plotly.express as px
