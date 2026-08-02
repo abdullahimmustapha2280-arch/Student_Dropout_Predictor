@@ -6,3 +6,7 @@ scikit-learn
 streamlit
 joblib
 plotly
+Flask
+shap
+openpyxl
+reportlab
